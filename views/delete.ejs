@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delete User</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1a0000, #000 75%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+    }
+
+    .card {
+      width: 440px;
+      background: rgba(0, 0, 0, 0.92);
+      border: 2px solid #550000;
+      padding: 45px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 0 35px rgba(255, 0, 0, 0.25);
+    }
+
+    h1 {
+      color: #ff4d4d;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 15px;
+    }
+
+    p {
+      color: #ccc;
+      font-size: 0.95rem;
+      margin-bottom: 25px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      background: transparent;
+      border: 2px solid #662222;
+      border-radius: 6px;
+      color: #fff;
+    }
+
+    input:focus {
+      border-color: #ff4d4d;
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 13px;
+      background: transparent;
+      border: 2px solid #ff4d4d;
+      color: #ff4d4d;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff4d4d;
+      color: #000;
+      box-shadow: 0 0 20px rgba(255, 77, 77, 0.8);
+    }
+
+    .warning {
+      margin-top: 18px;
+      font-size: 0.8rem;
+      color: #ff9999;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Delete User</h1>
+    <p>Are you sure you want to permanently delete this user?</p>
+
+    <form method="POST" action="/user?_method=DELETE">
+      <input type="text" name="username" placeholder="Enter username to delete" required />
+      <button type="submit">Confirm Delete</button>
+    </form>
+
+    <div class="warning">
+      ⚠ This action cannot be undone
+    </div>
+  </div>
+
+</body>
+</html>

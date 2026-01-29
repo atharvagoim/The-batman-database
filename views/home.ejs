@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Home</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1a1a1a, #000 75%);
+      color: #fff;
+    }
+
+    /* MAIN LAYOUT */
+    .page {
+      max-width: 1400px;
+      margin: auto;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 0 80px;
+    }
+
+    /* LEFT TEXT BLOCK (LOCKED WIDTH) */
+    .hero-text {
+      max-width: 520px;
+      z-index: 2;
+    }
+
+    /* TITLE */
+    .title {
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      line-height: 1.2;
+      font-size: 2.8rem;
+    }
+
+    .line1 {
+      display: block;
+    }
+
+    .line2 {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .line2 img {
+      height: 42px;
+      transform: translateY(-2px);
+    }
+
+    /* COUNT */
+    .count-text {
+      margin-top: 18px;
+      color: #ccc;
+      font-size: 1rem;
+    }
+
+    .count {
+      color: #f1c40f;
+      font-weight: 600;
+    }
+
+    /* BUTTONS */
+    .buttons {
+      margin-top: 30px;
+      display: flex;
+      gap: 20px;
+    }
+
+    button {
+      padding: 14px 22px;
+      background: transparent;
+      border: 2px solid #f1c40f;
+      color: #f1c40f;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: #f1c40f;
+      color: #000;
+      box-shadow: 0 0 20px rgba(241, 196, 15, 0.7);
+    }
+
+    /* RIGHT IMAGE */
+    .hero {
+      flex: 1;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .hero img {
+      max-height: 85vh;
+      opacity: 0.35;
+      filter: drop-shadow(0 0 25px rgba(0,0,0,0.9));
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .page {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 20px;
+      }
+
+      .buttons {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .hero {
+        margin-top: 40px;
+      }
+
+      .hero img {
+        max-height: 60vh;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page">
+
+    <!-- LEFT -->
+    <div class="hero-text">
+      <h1 class="title">
+        <span class="line1">WELCOME TO</span>
+        <span class="line2">
+          THE
+          <img src="/images/bat-logo.png" alt="logo">
+          DATABASE
+        </span>
+      </h1>
+
+      <p class="count-text">
+        The total number of users is:
+        <span class="count"><%= count %></span>
+      </p>
+
+      <div class="buttons">
+        <form action="/user" method="get">
+          <button>Enter User Database</button>
+        </form>
+
+        <form action="/user/new" method="get">
+          <button>Get Added</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="hero">
+      <img src="/images/batman.png"
+        alt="Batman"
+      />
+    </div>
+
+  </div>
+
+</body>
+</html>

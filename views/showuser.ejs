@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Show Users</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1a1a1a, #000 75%);
+      color: #f5f5f5;
+      padding: 40px 60px;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    h3 {
+      font-weight: 400;
+      color: #cfcfcf;
+      margin: 10px 0 20px;
+    }
+
+    .count {
+      color: #f1c40f;
+      font-weight: 600;
+    }
+
+    .actions {
+      margin: 20px 0 30px;
+      display: flex;
+      gap: 15px;
+    }
+
+    button {
+      padding: 10px 18px;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      background: transparent;
+      color: #f1c40f;
+      border: 2px solid #f1c40f;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+    }
+
+    #addbtn {
+      padding: 10px 18px;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      background: transparent;
+      color: #22f10f;
+      border: 2px solid #22f10f;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+    }
+
+    #addbtn:hover {
+      background: #22f10f;
+      color: #000;
+      box-shadow: 0 0 15px rgba(34, 241, 15, 0.7);
+    }
+
+    #delbtn {
+      padding: 10px 18px;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      background: transparent;
+      color: #f10f0f;
+      border: 2px solid #f10f0f;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+    }
+
+    #delbtn:hover {
+      background: #f10f0f;
+      color: #000;
+      box-shadow: 0 0 15px rgba(241, 15, 15, 0.7);
+    }
+
+    button:hover {
+      background: #f1c40f;
+      color: #000;
+      box-shadow: 0 0 15px rgba(241, 196, 15, 0.7);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(0, 0, 0, 0.85);
+      border: 1px solid #222;
+      box-shadow: 0 0 20px rgba(0,0,0,0.6);
+    }
+
+    th, td {
+      padding: 14px;
+      text-align: left;
+      border-bottom: 1px solid #222;
+    }
+
+    th {
+      background: #111;
+      color: #f1c40f;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 0.85rem;
+    }
+
+    tr:hover {
+      background: rgba(241, 196, 15, 0.05);
+    }
+
+    td {
+      color: #ddd;
+      font-size: 0.9rem;
+    }
+
+    .edit-btn {
+      padding: 6px 14px;
+      font-size: 0.75rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      body {
+        padding: 20px;
+      }
+
+      table {
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>User Database</h1>
+
+  <h3>
+    Total number of users :
+    <span class="count"><%= count %></span>
+  </h3>
+
+  <div class="actions">
+    <form action="/user/new" method="GET">
+      <button id="addbtn">Add User</button>
+    </form>
+
+    <form method="GET" action="/user/delete">
+      <button id="delbtn">Delete User</button>
+    </form>
+  
+    <form method="GET" action="http://localhost:3000/">
+      <button>Home</button>
+    </form>
+
+</div>
+
+  <h3>User List</h3>
+
+  <table>
+    <tr>
+      <th>Username</th>
+      <th>Email</th>
+      <th>UUID</th>
+      <th>Action</th>
+    </tr>
+
+    <% users.forEach(function(user) { %>
+      <tr>
+        <td><%= user.username %></td>
+        <td><%= user.email %></td>
+        <td><%= user.id %></td>
+        <td>
+          <form method="GET" action="/user/<%= user.id %>/edit">
+            <button class="edit-btn">Edit</button>
+          </form>
+        </td>
+      </tr>
+    <% }); %>
+  </table>
+
+</body>
+</html>

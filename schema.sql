@@ -1,0 +1,1 @@
+insert into users values ('Alicelolol', 'alice@example.com', 'password1236666gsd', 'dhasfh-dwbfww77384-wbfa');
